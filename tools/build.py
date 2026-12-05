@@ -23,7 +23,7 @@ SRC_DIR = ROOT / "site_src"
 SITE_DIR = ROOT / "outputs" / "site"
 BOOK_FILE = ROOT / "book.json"
 
-ASSETS = ("style.css", "scaling.js", "recipe.js", "index.js")
+ASSETS = ("style.css", "scaling.js", "recipe.js", "index.js", "add.js")
 ALLOWED_UNITS = ("g", "kg")
 PHOTO_EXTS = (".jpg", ".jpeg", ".png", ".webp")
 MAX_PHOTOS = 4
@@ -301,6 +301,7 @@ def build(recipes, photos):
     index_template = (SRC_DIR / "index.html").read_text(encoding="utf-8")
     book = {"categories": categories, "recipes": index}
     write_if_changed(SITE_DIR / "index.html", index_template.replace("{{INDEX_JSON}}", embed_json(book)))
+    write_if_changed(SITE_DIR / "add.html", (SRC_DIR / "add.html").read_text(encoding="utf-8"))
 
 
 def main():

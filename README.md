@@ -12,7 +12,7 @@ The site is public and is rebuilt from this repository on every push. A local co
 
 ## Add or change recipes
 
-From the site: the "הוספת מתכון" button opens a GitHub form for a link, pasted text and files. Submissions wait as issues until Zeev asks Claude to process the inbox; only issues opened by the repository owner are read.
+From the site: the "הוספת מתכון" page takes a link, pasted text and files, and hands them to the phone's share sheet to be saved in Google Drive (`inputs/inbox/`). The site itself stores and sends nothing. Submissions wait there, privately, until Zeev asks Claude to process the inbox.
 
 In conversation, ask Claude: add a recipe (paste text, a photo or a link), find one on the web, record comments from a cook, or adapt a recipe from feedback. The procedures and the safety rules for submissions are in `CLAUDE.md`.
 
@@ -30,7 +30,7 @@ python3 tools/build.py
 - `site_src/` — page templates, style and scripts
 - `tools/` — `build.py` (validates and builds) and `conversions.json` (volume to grams)
 - `outputs/site/` — the generated pages; never edited by hand
-- `inputs/` — files Zeev provides (source recipes, photos, the format reference)
+- `inputs/` — files Zeev provides: `inbox/` (submissions from the site) and `sources/` (raw sources of processed recipes) are private and not in the repository; `format_reference/` is the original recipe format
 
 ## Decisions
 

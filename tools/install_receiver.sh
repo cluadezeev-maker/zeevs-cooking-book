@@ -21,7 +21,7 @@ PORT=8787
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
 
 if [ "${1:-}" = "--remove" ]; then
-  "$TAILSCALE" serve --http=80 off 2>/dev/null || true
+  "$TAILSCALE" serve --https=443 off 2>/dev/null || true
   rm -f "$PLIST" "$APP/receiver.py"
   echo "Receiver removed. Any submissions still in $APP/spool were left in place."
   exit 0
@@ -64,5 +64,7 @@ cat > "$PLIST" <<EOF
 EOF
 
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
-"$TAILSCALE" serve --bg --http=80 "127.0.0.1:$PORT"
-echo "Receiver installed for $DNS_NAME. Log: $LOG"
+# Needs HTTPS certificates switched on for the Tailscale account (a one-time approval
+# by the account owner; the command prints the link if it is still missing).
+"$TAILSCALE" serve --bg --https=443 "127.0.0.1:$PORT"
+echo "Receiver installed at https://$DNS_NAME/add (private network only). Log: $LOG"

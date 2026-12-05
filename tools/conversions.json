@@ -39,6 +39,8 @@
   },
   "vegetables_given_as_a_count": [
     { "name": "בצל בינוני", "en": "medium onion", "grams": 150 },
+    { "name": "בצל גדול", "en": "large onion", "grams": 200 },
+    { "name": "כרישה (החלק הלבן והירוק הבהיר)", "en": "leek, white and light green part", "grams": 150 },
     { "name": "גזר בינוני", "en": "medium carrot", "grams": 80 },
     { "name": "תפוח אדמה בינוני", "en": "medium potato", "grams": 170 },
     { "name": "עגבנייה בינונית", "en": "medium tomato", "grams": 120 },

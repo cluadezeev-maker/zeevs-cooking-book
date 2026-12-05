@@ -1,0 +1,37 @@
+# Zeev's Cooking Book
+
+**Started:** 2026-12-05
+
+**Goal:** A personal Hebrew cooking book: one page per recipe, all quantities in grams and scalable by servings or units, with photos, cooking notes and feedback-driven recipe versions, built so it can later become a website or app.
+
+## Open the book
+
+Open `outputs/site/index.html` in a browser. Each recipe has its own page with a quantity control, step timers, a notes box and a print layout.
+
+## Add or change recipes
+
+Ask Claude: add a recipe (paste text, a photo or a link), find one on the web, record comments from a cook, or adapt a recipe from feedback. The procedures are in `CLAUDE.md`.
+
+After any manual change, rebuild:
+
+```
+python3 tools/build.py
+```
+
+## Folders
+
+- `recipes/<slug>/recipe.json` — one recipe; the source of truth (format: `FORMAT.md`)
+- `recipes/<slug>/photos/` — up to 4 photos per recipe
+- `book.json` — the chapters of the book and their order on the contents page
+- `site_src/` — page templates, style and scripts
+- `tools/` — `build.py` (validates and builds) and `conversions.json` (volume to grams)
+- `outputs/site/` — the generated pages; never edited by hand
+- `inputs/` — files Zeev provides (source recipes, photos, the format reference)
+
+## Decisions
+
+- Pages are HTML, generated from one data file per recipe.
+- Each recipe has exactly one yield type: servings or units (e.g. loaves).
+- Grams and kilos only. Countable ingredients (eggs, garlic cloves, bay leaves) are shown as a count only.
+- When scaled, a countable is rounded to the nearest whole item and the exact number shows as a hover note.
+- The recipe format is the Claude chat recipe card (`inputs/format_reference/`) extended with parts, yield, photos, cooking notes and versions.

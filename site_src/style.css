@@ -1,0 +1,820 @@
+:root {
+  --porcelain: #f1f4f1;
+  --paper: #ffffff;
+  --ink: #2a1e36;
+  --ink-soft: #5e5468;
+  --olive: #56682b;
+  --turmeric: #e3a30a;
+  --line: #cdd3ce;
+  --display: 'Karantina', 'Arial Hebrew', Arial, sans-serif;
+  --body: 'Assistant', 'Arial Hebrew', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--porcelain);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.page {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 0.95;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(3.25rem, 11vw, 6.5rem);
+}
+
+h2 {
+  font-size: 2.5rem;
+  color: var(--olive);
+  margin-block: 3rem 1rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+h4 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--turmeric);
+  outline-offset: 2px;
+}
+
+/* ---- recipe header ---- */
+
+.back {
+  display: inline-block;
+  margin-block-end: 2rem;
+  font-weight: 600;
+  color: var(--olive);
+}
+
+.lede {
+  max-width: 38rem;
+  margin-block-start: 1rem;
+  font-size: 1.25rem;
+  color: var(--ink-soft);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.05rem 0.6rem;
+  border: 1px solid var(--olive);
+  border-radius: 2rem;
+  font-size: 0.95rem;
+  color: var(--olive);
+}
+
+/* ---- yield bar: the one loud element on the page ---- */
+
+.yield {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-block-start: 2rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 4px;
+}
+
+.yield-label {
+  font-weight: 600;
+}
+
+.yield-control {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.yield-step {
+  width: 2.75rem;
+  height: 2.75rem;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 4px;
+  color: var(--paper);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.yield-step:hover {
+  border-color: var(--turmeric);
+  color: var(--turmeric);
+}
+
+.yield-input {
+  width: 4.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--turmeric);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.yield-input::-webkit-outer-spin-button,
+.yield-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.yield-unit {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.yield-reset {
+  margin-inline-start: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--paper);
+  text-decoration: underline;
+}
+
+/* ---- ingredients ---- */
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 2rem 3rem;
+  align-items: start;
+}
+
+.ing-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ing-list li {
+  border-block-end: 1px dashed var(--line);
+}
+
+.ing {
+  display: grid;
+  grid-template-columns: 1rem 6.25rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding-block: 0.4rem;
+  cursor: pointer;
+}
+
+.ing-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  border: 1.5px solid var(--olive);
+  border-radius: 2px;
+  transform: translateY(0.15rem);
+  cursor: pointer;
+}
+
+.ing-check:checked {
+  background: var(--olive);
+}
+
+.qty-row {
+  display: contents;
+}
+
+.ing:has(.ing-check:checked) .amt,
+.ing:has(.ing-check:checked) .ing-text {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.amt {
+  justify-self: start;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.prep {
+  color: var(--ink-soft);
+}
+
+/* A countable amount that was rounded: the exact number shows on hover, focus or tap. */
+.approx {
+  position: relative;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+
+.approx:hover::after,
+.approx:focus::after {
+  content: attr(data-exact);
+  position: absolute;
+  inset-block-end: calc(100% + 0.25rem);
+  inset-inline-start: 0;
+  z-index: 5;
+  padding: 0.2rem 0.6rem;
+  background: var(--ink);
+  border-radius: 3px;
+  color: var(--paper);
+  font-size: 0.9rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* ---- steps ---- */
+
+.steps-part {
+  margin-block: 2rem 0.25rem;
+  color: var(--olive);
+}
+
+.step-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: 0.75rem;
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.step-num {
+  font-family: var(--display);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 0.8;
+  color: var(--olive);
+}
+
+.step-text {
+  max-width: 40rem;
+  margin-block-start: 0.25rem;
+}
+
+.qty {
+  background: linear-gradient(transparent 62%, rgba(227, 163, 10, 0.38) 62%);
+}
+
+.timer-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block-start: 0.75rem;
+}
+
+.timer {
+  padding: 0.3rem 0.9rem;
+  background: none;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.timer-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.timer.running {
+  background: var(--turmeric);
+  border-color: var(--turmeric);
+}
+
+.timer.done {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.timer-reset {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink-soft);
+  text-decoration: underline;
+}
+
+/* ---- photos ---- */
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.photo-count-1 {
+  grid-template-columns: 1fr;
+}
+
+.photo-count-3 .photo:first-child {
+  grid-column: 1 / -1;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.photo-count-1 .photo img,
+.photo-count-3 .photo:first-child img {
+  aspect-ratio: 16 / 9;
+}
+
+/* ---- tips, notes, history ---- */
+
+.tips p {
+  max-width: 40rem;
+}
+
+.tips p + p {
+  margin-block-start: 0.75rem;
+}
+
+.log {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.log-entry {
+  padding: 0.6rem 1rem;
+  border-inline-start: 4px solid var(--turmeric);
+  background: var(--paper);
+}
+
+.log-entry + .log-entry {
+  margin-block-start: 0.5rem;
+}
+
+.log-applied,
+.log-dismissed {
+  border-inline-start-color: var(--line);
+}
+
+.log-meta,
+.notes-help,
+.notes-status {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.notes-draft {
+  display: block;
+  width: 100%;
+  margin-block: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  resize: vertical;
+}
+
+.notes-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.btn {
+  padding: 0.4rem 1.1rem;
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.btn-quiet {
+  background: none;
+  color: var(--ink);
+}
+
+.recipe-foot {
+  margin-block-start: 3rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.history {
+  margin-block-end: 1rem;
+}
+
+.history summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ---- contents page ---- */
+
+.book-head h1 {
+  margin-block: 1.5rem 2rem;
+}
+
+.search {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  font-size: 1.25rem;
+}
+
+.count {
+  margin-block-start: 0.5rem;
+  color: var(--ink-soft);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows > li {
+  border-block-end: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1rem;
+  text-decoration: none;
+}
+
+.row h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.row:hover h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--turmeric);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+}
+
+.row-desc {
+  max-width: 36rem;
+  color: var(--ink-soft);
+}
+
+.row-meta {
+  font-size: 0.95rem;
+  color: var(--olive);
+}
+
+.row-photo {
+  flex: none;
+  width: 7rem;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.book-foot {
+  margin-block-start: 3rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* ---- contents page: chapter list and the site map under each recipe ---- */
+
+.chapters ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.chapters .is-empty a {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.chapter-count {
+  font-family: var(--body);
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.chapter-empty {
+  color: var(--ink-soft);
+}
+
+.map {
+  padding-block-end: 1.25rem;
+}
+
+.map summary {
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.map-tree,
+.map-tree ul,
+.map-tree ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The lines along the inline-start edge draw the tree. */
+.map-tree {
+  margin-block-start: 0.5rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--olive);
+}
+
+.map-tree ul,
+.map-tree ol {
+  margin-block: 0.15rem 0.5rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 1.5px solid var(--line);
+  font-weight: 400;
+}
+
+.map-tree > li {
+  padding-block: 0.1rem;
+  font-weight: 600;
+}
+
+.map-tree a {
+  text-decoration: none;
+}
+
+.map-tree a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--turmeric);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.map-note {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.map-steps {
+  columns: 2 15rem;
+  column-gap: 2rem;
+  counter-reset: map-step;
+}
+
+.map-steps li {
+  break-inside: avoid;
+  counter-increment: map-step;
+}
+
+.map-steps li::before {
+  content: counter(map-step) '. ';
+  color: var(--olive);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A step reached from the site map is marked on arrival. */
+.step:target {
+  background: var(--paper);
+}
+
+@media (max-width: 30rem) {
+  .ing {
+    grid-template-columns: 1rem 5.25rem 1fr;
+    gap: 0.5rem;
+  }
+
+  .step {
+    grid-template-columns: 2rem 1fr;
+  }
+
+  .step-num {
+    font-size: 2.25rem;
+  }
+
+  .row-photo {
+    width: 5rem;
+  }
+}
+
+/* ---- print: one recipe on one sheet ---- */
+
+@page {
+  size: A4;
+  margin: 11mm;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  /* Every rem-based size on the page shrinks with this. */
+  html {
+    font-size: 8.8pt;
+  }
+
+  body {
+    background: #fff;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  h1 {
+    font-size: 30pt;
+  }
+
+  h2 {
+    font-size: 16pt;
+    margin-block: 7pt 2pt;
+  }
+
+  h3 {
+    margin-block-end: 2pt;
+  }
+
+  .lede {
+    font-size: 10.5pt;
+    margin-block-start: 3pt;
+  }
+
+  .tags {
+    margin-block-start: 4pt;
+  }
+
+  .tags li {
+    font-size: 8pt;
+  }
+
+  .yield {
+    margin-block-start: 6pt;
+    padding: 0;
+    background: none;
+    color: var(--ink);
+  }
+
+  .yield-input {
+    width: auto;
+    field-sizing: content;
+    color: var(--ink);
+    font-size: 16pt;
+  }
+
+  /* The ingredient lists flow across two balanced columns to save height. */
+  .parts {
+    display: block;
+    columns: 2;
+    column-gap: 24pt;
+  }
+
+  .part + .part {
+    margin-block-start: 6pt;
+  }
+
+  .ing-list li {
+    break-inside: avoid;
+  }
+
+  .ing {
+    grid-template-columns: 7pt 50pt 1fr;
+    gap: 5pt;
+    padding-block: 1pt;
+  }
+
+  .ing-check {
+    width: 7pt;
+    height: 7pt;
+  }
+
+  .steps-part {
+    margin-block: 6pt 0;
+  }
+
+  .step {
+    grid-template-columns: 18pt 1fr;
+    gap: 5pt;
+    padding-block: 2pt;
+    break-inside: avoid;
+  }
+
+  .step-num {
+    font-size: 17pt;
+  }
+
+  .step-text {
+    margin-block-start: 0;
+  }
+
+  .tips p + p {
+    margin-block-start: 2pt;
+  }
+
+  .step-text,
+  .tips p {
+    max-width: none;
+  }
+
+  .qty {
+    background: none;
+    font-weight: 600;
+  }
+
+  .approx {
+    text-decoration: none;
+  }
+
+  .recipe-foot {
+    margin-block-start: 6pt;
+    font-size: 8pt;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timer,
+  .yield-step {
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+}

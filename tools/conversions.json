@@ -1,0 +1,50 @@
+{
+  "about": "Approximate weights used to convert volume measures to grams when a recipe is added. Cup = 240 ml, tablespoon = 15 ml, teaspoon = 5 ml. For liquids not listed, use grams_per_ml x millilitres. Values are kitchen approximations: when a recipe gives its own gram figures, those win. Add an entry here whenever a new ingredient has to be estimated, so the same figure is used next time.",
+  "ingredients": [
+    { "name": "מים, ציר, מיץ לימון, חומץ, יין", "en": "water, stock, lemon juice, vinegar, wine", "grams_per_ml": 1.0, "cup": 240, "tbsp": 15, "tsp": 5 },
+    { "name": "חלב", "en": "milk", "grams_per_ml": 1.03, "cup": 245, "tbsp": 15, "tsp": 5 },
+    { "name": "שמנת מתוקה / שמנת לבישול", "en": "cream", "grams_per_ml": 1.0, "cup": 240, "tbsp": 15, "tsp": 5 },
+    { "name": "יוגורט, שמנת חמוצה", "en": "yogurt, sour cream", "grams_per_ml": 1.03, "cup": 245, "tbsp": 15, "tsp": 5 },
+    { "name": "שמן (קנולה, חמניות, זית)", "en": "oil", "grams_per_ml": 0.91, "cup": 218, "tbsp": 14, "tsp": 4.5 },
+    { "name": "חמאה", "en": "butter", "cup": 227, "tbsp": 14, "tsp": 5 },
+    { "name": "דבש, סילאן, מייפל", "en": "honey, date syrup, maple syrup", "grams_per_ml": 1.4, "cup": 340, "tbsp": 21, "tsp": 7 },
+    { "name": "טחינה גולמית", "en": "raw tahini", "cup": 240, "tbsp": 15, "tsp": 5 },
+    { "name": "רוטב סויה", "en": "soy sauce", "grams_per_ml": 1.15, "cup": 275, "tbsp": 17, "tsp": 6 },
+    { "name": "רסק עגבניות", "en": "tomato paste", "cup": 260, "tbsp": 16, "tsp": 5.5 },
+    { "name": "קמח לבן / קמח לחם", "en": "white flour, bread flour", "cup": 140, "tbsp": 9, "tsp": 3, "note": "140 g is the Israeli cup convention. For American recipes (spoon and level) use 125 g per cup." },
+    { "name": "קמח מלא", "en": "whole wheat flour", "cup": 130, "tbsp": 8, "tsp": 3 },
+    { "name": "קורנפלור", "en": "cornstarch", "cup": 130, "tbsp": 8, "tsp": 3 },
+    { "name": "סוכר לבן", "en": "white sugar", "cup": 200, "tbsp": 12.5, "tsp": 4 },
+    { "name": "סוכר חום (דחוס)", "en": "brown sugar, packed", "cup": 220, "tbsp": 14, "tsp": 4.5 },
+    { "name": "אבקת סוכר", "en": "powdered sugar", "cup": 120, "tbsp": 8, "tsp": 2.5 },
+    { "name": "קקאו", "en": "cocoa powder", "cup": 100, "tbsp": 6, "tsp": 2 },
+    { "name": "מלח דק", "en": "fine salt", "tbsp": 18, "tsp": 6, "pinch": 0.5 },
+    { "name": "מלח גס", "en": "coarse salt", "tbsp": 15, "tsp": 5, "pinch": 0.5 },
+    { "name": "שמרים יבשים", "en": "instant dry yeast", "tbsp": 9, "tsp": 3 },
+    { "name": "אבקת אפייה", "en": "baking powder", "tbsp": 12, "tsp": 4, "note": "An Israeli sachet is 10 g." },
+    { "name": "סודה לשתייה", "en": "baking soda", "tbsp": 15, "tsp": 5 },
+    { "name": "תבלינים טחונים (פפריקה, כמון, כורכום, פלפל שחור)", "en": "ground spices", "tbsp": 7, "tsp": 2.5, "pinch": 0.3 },
+    { "name": "עשבי תיבול יבשים (אורגנו, טימין)", "en": "dried herbs", "tbsp": 3, "tsp": 1 },
+    { "name": "אורז", "en": "rice, uncooked", "cup": 200, "tbsp": 12.5 },
+    { "name": "שיבולת שועל", "en": "rolled oats", "cup": 90, "tbsp": 6 },
+    { "name": "פירורי לחם", "en": "breadcrumbs", "cup": 110, "tbsp": 7 },
+    { "name": "אגוזים קצוצים", "en": "chopped nuts", "cup": 120, "tbsp": 8 },
+    { "name": "גבינה מגוררת (צהובה, פרמזן)", "en": "grated cheese", "cup": 100, "tbsp": 6 }
+  ],
+  "other_units": {
+    "oz": 28.35,
+    "lb": 453.6,
+    "fl_oz_ml": 29.6,
+    "stick_of_butter": 113
+  },
+  "vegetables_given_as_a_count": [
+    { "name": "בצל בינוני", "en": "medium onion", "grams": 150 },
+    { "name": "גזר בינוני", "en": "medium carrot", "grams": 80 },
+    { "name": "תפוח אדמה בינוני", "en": "medium potato", "grams": 170 },
+    { "name": "עגבנייה בינונית", "en": "medium tomato", "grams": 120 },
+    { "name": "פלפל (גמבה)", "en": "bell pepper", "grams": 170 },
+    { "name": "קישוא", "en": "zucchini", "grams": 180 },
+    { "name": "חציל בינוני", "en": "medium eggplant", "grams": 350 },
+    { "name": "לימון (מיץ)", "en": "juice of one lemon", "grams": 45 }
+  ]
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ספר הבישול של זאב</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="page index-page">
+  <header class="book-head">
+    <h1>ספר הבישול של זאב</h1>
+    <input id="search" class="search" type="search" aria-label="חיפוש מתכון" placeholder="חיפוש לפי שם, מצרך או תגית" autocomplete="off">
+    <p id="count" class="count" role="status"></p>
+    <nav class="chapters" aria-label="פרקים" hidden>
+      <ul id="chapters"></ul>
+    </nav>
+  </header>
+  <div id="list"></div>
+  <footer class="book-foot">
+    <p>מתכונים מוסיפים ומעדכנים בשיחה עם Claude: "הוסף מתכון", "מצא מתכון ל...", או "יש לי הערות על...".</p>
+  </footer>
+</main>
+<script type="application/json" id="index-data">{{INDEX_JSON}}</script>
+<script src="assets/scaling.js"></script>
+<script src="assets/index.js"></script>
+</body>
+</html>

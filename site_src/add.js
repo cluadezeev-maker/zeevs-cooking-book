@@ -15,6 +15,47 @@
     'text/plain': 'txt',
   };
 
+  // The home receiver (tools/receiver.py) is reachable only on the owner's private Tailscale
+  // network. Its address is kept on this device, not in the public site: a setup link
+  // (add.html#receiver=<address>) stores it, and add.html#receiver=off forgets it.
+  const RECEIVER_KEY = 'cookbook:receiver';
+
+  function readSetupLink() {
+    const match = location.hash.match(/^#receiver=(.+)$/);
+    if (!match) return;
+    history.replaceState(null, '', location.pathname);
+    try {
+      const value = decodeURIComponent(match[1]);
+      if (value === 'off') {
+        localStorage.removeItem(RECEIVER_KEY);
+        return;
+      }
+      const url = new URL(value);
+      const allowed = (url.protocol === 'http:' || url.protocol === 'https:') && url.hostname.endsWith('.ts.net');
+      if (allowed && confirm('לשמור במכשיר הזה את כתובת המחשב בבית?\n' + url.hostname)) {
+        localStorage.setItem(RECEIVER_KEY, url.origin);
+      }
+    } catch (error) {
+      status.textContent = 'קישור ההגדרה לא תקין, או שהדפדפן לא מאפשר לשמור אותו.';
+    }
+  }
+
+  function showDirectLink() {
+    let receiver = null;
+    try {
+      receiver = localStorage.getItem(RECEIVER_KEY);
+    } catch (error) {
+      return;
+    }
+    if (!receiver) return;
+    document.getElementById('direct-link').href = receiver + '/add';
+    document.getElementById('direct').hidden = false;
+    document.getElementById('fallback-title').hidden = false;
+  }
+
+  readSetupLink();
+  showDirectLink();
+
   function stamp(date) {
     const pad = (n) => String(n).padStart(2, '0');
     return (

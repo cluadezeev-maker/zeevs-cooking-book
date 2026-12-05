@@ -14,52 +14,19 @@
 <main class="page add-page">
   <a class="back" href="index.html">כל המתכונים</a>
   <h1>הוספת מתכון</h1>
-  <p class="lede">ממלאים מה שיש: קישור, טקסט, קבצים, או כמה מהם יחד.</p>
 
-  <section id="direct" class="add-direct" hidden>
-    <a id="direct-link" class="btn add-submit" href="#">טופס עם שמירה ישירה</a>
-    <p class="field-help">נשמר ישר במחשב בבית, בלי חלון שיתוף, וכולל קובצי Word. עובד כש-Tailscale מחובר בטלפון והמחשב דולק. אם הדף לא נפתח, חוזרים לכאן ומשתמשים בטופס שלמטה.</p>
+  <section id="add-ready" class="add-direct" hidden>
+    <p class="lede">הטופס נפתח מהמחשב בבית, והמתכון נשמר שם ישירות.</p>
+    <p><a id="direct-link" class="btn add-submit" href="#">פתיחת הטופס</a></p>
+    <p class="field-help">אם הדף לא נפתח: בודקים ש-Tailscale מחובר בטלפון ושהמחשב בבית דולק.</p>
   </section>
 
-  <h2 id="fallback-title" hidden>שמירה דרך Drive</h2>
-  <form id="add-form" class="add-form" novalidate>
-    <label class="field">
-      <span class="field-label">שם המתכון</span>
-      <input name="name" type="text" autocomplete="off">
-    </label>
-    <label class="field">
-      <span class="field-label">קישור</span>
-      <input name="link" type="url" inputmode="url" dir="ltr" placeholder="https://" autocomplete="off">
-    </label>
-    <label class="field">
-      <span class="field-label">טקסט המתכון</span>
-      <span class="field-help">מדביקים את המתכון כמו שהוא, בכל שפה ובכל יחידות מידה.</span>
-      <textarea name="text" rows="8"></textarea>
-    </label>
-    <label class="field">
-      <span class="field-label">קבצים ותמונות</span>
-      <span class="field-help">צילום של מתכון, קובץ PDF או תמונות של המנה.</span>
-      <input name="files" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,text/plain">
-    </label>
-    <label class="field">
-      <span class="field-label">בקשות</span>
-      <span class="field-help">למשל כמות אחרת, פחות חריף, גרסה פרווה.</span>
-      <textarea name="requests" rows="3"></textarea>
-    </label>
-
-    <button type="submit" class="btn add-submit">שמירה ב-Drive</button>
-    <p id="add-status" class="add-status" role="status"></p>
-  </form>
-
-  <section class="add-how">
-    <h2>איך זה עובד</h2>
-    <ol>
-      <li>לוחצים על "שמירה ב-Drive". נפתח חלון השיתוף של הטלפון.</li>
-      <li>בוחרים Drive, ושומרים בתיקייה <span dir="ltr">projects / 2026_12_zeevs_cooking_book / inputs / inbox</span>. Drive זוכר את התיקייה לפעם הבאה.</li>
-      <li>מבקשים מ-Claude לעבד את המתכונים שממתינים. המתכון נכנס לספר אחרי שמאשרים אותו.</li>
-    </ol>
-    <p>המתכון נשמר רק ב-Drive שלך. האתר עצמו לא שומר ולא שולח דבר.</p>
+  <section id="add-setup" class="add-direct" hidden>
+    <p class="lede">המכשיר הזה עדיין לא מחובר למחשב בבית.</p>
+    <p>מתקינים Tailscale בטלפון ומתחברים לחשבון, ואז פותחים פעם אחת את קישור ההגדרה שהתקבל מ-Claude.</p>
   </section>
+
+  <p id="add-status" class="add-status" role="status"></p>
 </main>
 <script src="assets/add.js"></script>
 </body>

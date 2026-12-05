@@ -101,6 +101,21 @@
     }
   }
 
+  // On a device that stored the home receiver's address (see add.js), the add-recipe
+  // button opens the form directly. Anything but a Tailscale https address is ignored.
+  function pointAddButtonAtReceiver() {
+    let receiver = null;
+    try {
+      receiver = localStorage.getItem('cookbook:receiver');
+    } catch (error) {
+      return;
+    }
+    if (receiver && /^https:\/\/[a-z0-9.-]+\.ts\.net$/.test(receiver)) {
+      document.getElementById('add-recipe').href = receiver + '/add';
+    }
+  }
+
   search.addEventListener('input', render);
   render();
+  pointAddButtonAtReceiver();
 })();

@@ -3,12 +3,8 @@
 
     python3 tools/inbox.py
 
-Submissions reach the inbox in two ways, both under Zeev's own Google or Tailscale login:
-
-  - the home receiver (tools/receiver.py) saves them to a spool folder on this Mac, and
-    this script moves them into inputs/inbox/ first;
-  - the site's fallback form hands them to the phone's share sheet, and Zeev saves them
-    to the inbox folder in Google Drive.
+The home receiver (tools/receiver.py) saves submissions from Zeev's phone to a spool
+folder on this Mac; this script first moves them into inputs/inbox/, then lists them.
 
 Each submission is recipe_<stamp>.txt (the form fields, as JSON) plus numbered attachments
 recipe_<stamp>_1.jpg, recipe_<stamp>_2.pdf, ...

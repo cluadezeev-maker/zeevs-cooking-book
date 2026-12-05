@@ -12,7 +12,7 @@ The site is public and is rebuilt from this repository on every push. A local co
 
 ## Add or change recipes
 
-From the phone: the "הוספת מתכון" page takes a link, pasted text and files. With Tailscale connected, its direct form saves straight to the home Mac through a small receiver service (`tools/receiver.py`) that is reachable only on Zeev's private Tailscale network. Without it, the fallback form hands the files to the phone's share sheet to be saved in Google Drive (`inputs/inbox/`). The public site itself stores and sends nothing. Submissions wait privately until Zeev asks Claude to process the inbox.
+From the phone: the "הוספת מתכון" button opens a form that takes a link, pasted text and files and saves them straight to the home Mac. The form is served by a small receiver service (`tools/receiver.py`) that is reachable only on Zeev's private Tailscale network. The public site itself stores and sends nothing. Submissions wait privately until Zeev asks Claude to process the inbox.
 
 In conversation, ask Claude: add a recipe (paste text, a photo or a link), find one on the web, record comments from a cook, or adapt a recipe from feedback. The procedures and the safety rules for submissions are in `CLAUDE.md`.
 

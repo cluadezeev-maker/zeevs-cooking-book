@@ -657,16 +657,6 @@ button {
   font-weight: 600;
 }
 
-.add-how ol {
-  max-width: 38rem;
-  margin: 0 0 1rem;
-  padding-inline-start: 1.25rem;
-}
-
-.add-how li {
-  margin-block-end: 0.35rem;
-}
-
 @media (max-width: 30rem) {
   .ing {
     grid-template-columns: 1rem 5.25rem 1fr;

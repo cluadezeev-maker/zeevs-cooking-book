@@ -1,9 +1,7 @@
-// Renders the contents page as a site map (chapter > recipe > what is on its page)
-// and filters it as the user types.
+// Renders the contents page (chapter > recipe title and description) and filters it as the user types.
 (function () {
   'use strict';
 
-  const { yieldLabel } = window.Cookbook;
   const book = JSON.parse(document.getElementById('index-data').textContent);
   const recipes = book.recipes;
   const list = document.getElementById('list');
@@ -11,8 +9,6 @@
   const count = document.getElementById('count');
   const search = document.getElementById('search');
   const NO_CATEGORY = 'ללא קטגוריה';
-  // With more matches than this, each recipe's sub-list starts collapsed.
-  const OPEN_MAPS_LIMIT = 8;
 
   function h(tag, props, children) {
     const node = document.createElement(tag);
@@ -30,6 +26,7 @@
     return text.toLowerCase().replace(/[֑-ׇ]/g, '');
   }
 
+  // Tags and ingredients are not shown on this page but are still searchable.
   recipes.forEach((recipe) => {
     recipe.haystack = normalize(
       [recipe.title, recipe.description, recipe.category].concat(recipe.tags, recipe.ingredients).filter(Boolean).join(' ')
@@ -49,60 +46,18 @@
     return listed.concat(extra, found.includes(NO_CATEGORY) ? [NO_CATEGORY] : []);
   }
 
-  function renderMap(recipe, open) {
-    const page = 'recipes/' + recipe.slug + '.html';
-    const entry = (hash, text, note, children) =>
-      h('li', null, [
-        h('a', { href: page + '#' + hash, text }),
-        note ? h('span', { class: 'map-note', text: ' ' + note }) : null,
-        children || null,
-      ]);
-
-    const total = recipe.parts.reduce((sum, part) => sum + part.count, 0);
-    const parts =
-      recipe.parts.length > 1
-        ? h('ul', null, recipe.parts.map((part) => entry('part-' + part.id, part.title, '(' + part.count + ')')))
-        : null;
-    const steps = h(
-      'ol',
-      { class: 'map-steps' },
-      recipe.steps.map((step) => entry('step-' + step.id, step.title))
-    );
-
-    const items = [
-      entry('ingredients', 'מצרכים', '(' + total + ')', parts),
-      entry('steps', 'אופן ההכנה', '(' + recipe.steps.length + ' שלבים)', steps),
-    ];
-    if (recipe.photo_count) items.push(entry('photos', 'תמונות', '(' + recipe.photo_count + ')'));
-    if (recipe.has_tips) items.push(entry('tips', 'טיפים ושינויים'));
-    const waiting = recipe.open_notes === 1 ? '(הערה אחת ממתינה)' : recipe.open_notes ? '(' + recipe.open_notes + ' ממתינות)' : '';
-    items.push(entry('cook-notes', 'הערות מהבישול', waiting));
-
-    const details = h('details', { class: 'map' }, [
-      h('summary', { text: 'מה יש בעמוד, גרסה ' + recipe.version }),
-      h('ul', { class: 'map-tree' }, items),
-    ]);
-    details.open = open;
-    return details;
-  }
-
-  function renderRecipe(recipe, open) {
+  function renderRecipe(recipe) {
     const text = h('div', { class: 'row-text' }, [h('h3', { text: recipe.title })]);
     if (recipe.description) text.appendChild(h('p', { class: 'row-desc', text: recipe.description }));
-    const amount = recipe.yield.amount;
-    text.appendChild(
-      h('p', { class: 'row-meta', text: [amount + ' ' + yieldLabel(recipe.yield, amount)].concat(recipe.tags).join(', ') })
-    );
     const link = h('a', { class: 'row', href: 'recipes/' + recipe.slug + '.html' }, [text]);
     if (recipe.photo) link.appendChild(h('img', { class: 'row-photo', src: recipe.photo, alt: '', loading: 'lazy' }));
-    return h('li', { class: 'recipe' }, [link, renderMap(recipe, open)]);
+    return h('li', null, [link]);
   }
 
   function render() {
     const terms = normalize(search.value).split(/\s+/).filter(Boolean);
     const searching = terms.length > 0;
     const matches = recipes.filter((recipe) => terms.every((term) => recipe.haystack.includes(term)));
-    const open = matches.length <= OPEN_MAPS_LIMIT;
 
     const groups = new Map();
     matches.forEach((recipe) => {
@@ -119,14 +74,9 @@
     names.forEach((name, index) => {
       const inChapter = (groups.get(name) || []).sort((a, b) => a.title.localeCompare(b.title, 'he'));
       const id = 'chapter-' + index;
-      const section = h('section', { class: 'category', id }, [
-        h('h2', null, [
-          document.createTextNode(name),
-          h('span', { class: 'chapter-count', text: inChapter.length ? ' ' + inChapter.length : '' }),
-        ]),
-      ]);
+      const section = h('section', { class: 'category', id }, [h('h2', { text: name })]);
       if (inChapter.length) {
-        section.appendChild(h('ul', { class: 'rows' }, inChapter.map((recipe) => renderRecipe(recipe, open))));
+        section.appendChild(h('ul', { class: 'rows' }, inChapter.map(renderRecipe)));
       } else {
         section.appendChild(h('p', { class: 'chapter-empty', text: 'עדיין אין מתכונים בפרק הזה.' }));
       }
@@ -134,7 +84,7 @@
       chapters.appendChild(
         h('li', { class: inChapter.length ? '' : 'is-empty' }, [
           h('a', { href: '#' + id, text: name }),
-          h('span', { class: 'map-note', text: ' ' + inChapter.length }),
+          h('span', { class: 'chapter-count', text: ' ' + inChapter.length }),
         ])
       );
     });

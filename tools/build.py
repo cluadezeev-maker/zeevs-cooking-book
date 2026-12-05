@@ -261,16 +261,6 @@ def build(recipes, photos):
                 "yield": recipe["yield"],
                 "photo": photo_urls[0] if photo_urls else None,
                 "ingredients": sorted({ing["name"] for part in recipe["parts"] for ing in part["ingredients"]}),
-                # The rest feeds the site map under each recipe.
-                "version": recipe["version"],
-                "parts": [
-                    {"id": part["id"], "title": part["title"], "count": len(part["ingredients"])}
-                    for part in recipe["parts"]
-                ],
-                "steps": [{"id": step["id"], "title": step["title"]} for step in recipe["steps"]],
-                "photo_count": len(photo_urls),
-                "has_tips": bool(recipe.get("notes")),
-                "open_notes": sum(1 for entry in recipe.get("cook_log", []) if entry.get("status") == "open"),
             }
         )
 

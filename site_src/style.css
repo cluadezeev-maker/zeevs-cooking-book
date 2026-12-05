@@ -531,11 +531,6 @@ button {
   color: var(--ink-soft);
 }
 
-.row-meta {
-  font-size: 0.95rem;
-  color: var(--olive);
-}
-
 .row-photo {
   flex: none;
   width: 7rem;
@@ -550,7 +545,7 @@ button {
   color: var(--ink-soft);
 }
 
-/* ---- contents page: chapter list and the site map under each recipe ---- */
+/* ---- contents page: chapter list ---- */
 
 .chapters ul {
   display: flex;
@@ -576,84 +571,6 @@ button {
 
 .chapter-empty {
   color: var(--ink-soft);
-}
-
-.map {
-  padding-block-end: 1.25rem;
-}
-
-.map summary {
-  cursor: pointer;
-  font-size: 0.95rem;
-  color: var(--ink-soft);
-}
-
-.map-tree,
-.map-tree ul,
-.map-tree ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* The lines along the inline-start edge draw the tree. */
-.map-tree {
-  margin-block-start: 0.5rem;
-  padding-inline-start: 1rem;
-  border-inline-start: 2px solid var(--olive);
-}
-
-.map-tree ul,
-.map-tree ol {
-  margin-block: 0.15rem 0.5rem;
-  padding-inline-start: 1rem;
-  border-inline-start: 1.5px solid var(--line);
-  font-weight: 400;
-}
-
-.map-tree > li {
-  padding-block: 0.1rem;
-  font-weight: 600;
-}
-
-.map-tree a {
-  text-decoration: none;
-}
-
-.map-tree a:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--turmeric);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
-}
-
-.map-note {
-  font-size: 0.95rem;
-  font-weight: 400;
-  color: var(--ink-soft);
-}
-
-.map-steps {
-  columns: 2 15rem;
-  column-gap: 2rem;
-  counter-reset: map-step;
-}
-
-.map-steps li {
-  break-inside: avoid;
-  counter-increment: map-step;
-}
-
-.map-steps li::before {
-  content: counter(map-step) '. ';
-  color: var(--olive);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-/* A step reached from the site map is marked on arrival. */
-.step:target {
-  background: var(--paper);
 }
 
 @media (max-width: 30rem) {

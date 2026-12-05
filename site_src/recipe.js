@@ -396,7 +396,7 @@
   ].forEach((section) => section && root.appendChild(section));
   yieldBar.refresh();
 
-  // The page is built after load, so a link from the site map (#step-s3) is followed by hand.
+  // The page is built after load, so a link to a section (#step-s3) is followed by hand.
   const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (target) target.scrollIntoView();
 })();

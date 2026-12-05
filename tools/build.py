@@ -30,6 +30,8 @@ MAX_PHOTOS = 4
 LOG_STATUSES = ("open", "applied", "dismissed")
 PLACEHOLDER = re.compile(r"\{([^{}\s]+)\}")
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+LINK = re.compile(r"https?://|www\.", re.IGNORECASE)
+SAFE_URL = re.compile(r"^https?://[^\s\"'<>]+$")
 
 
 def is_text(value):
@@ -38,6 +40,19 @@ def is_text(value):
 
 def is_positive(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0
+
+
+def texts_outside_source(value, top=True):
+    """Yield every string in the recipe except those under the top-level `source`."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, list):
+        for item in value:
+            yield from texts_outside_source(item, False)
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            if not (top and key == "source"):
+                yield from texts_outside_source(item, False)
 
 
 def find_photos(folder, warnings):
@@ -161,6 +176,16 @@ def validate(recipe, folder):
             errors.append("cook_log status must be one of: %s" % ", ".join(LOG_STATUSES))
         if entry.get("status") == "applied" and not isinstance(entry.get("applied_in_version"), int):
             errors.append("an applied cook_log entry needs applied_in_version")
+
+    # Recipes can come from web pages and pasted text, and the site is public:
+    # the only link a recipe may carry is its source, and only as a plain web address.
+    source = recipe.get("source", {})
+    if not isinstance(source, dict):
+        errors.append("source must be an object with name and/or url")
+    elif "url" in source and not (isinstance(source["url"], str) and SAFE_URL.match(source["url"])):
+        errors.append("source.url must be a plain http(s) address")
+    if any(LINK.search(text) for text in texts_outside_source(recipe)):
+        errors.append("links are only allowed in source.url; remove web addresses from the recipe text")
 
     return errors, warnings
 

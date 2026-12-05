@@ -1,0 +1,31 @@
+name: הוספת מתכון
+description: שליחת מתכון חדש לספר (טקסט, קישור, קבצים או שילוב שלהם)
+title: "מתכון חדש: "
+labels: ["recipe-inbox"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ממלאים מה שיש: טקסט, קישור, קבצים, או כמה מהם יחד. משלימים את שם המתכון בכותרת למעלה.
+        כל מה שנשלח כאן גלוי לכולם.
+  - type: input
+    id: link
+    attributes:
+      label: קישור
+      description: כתובת של עמוד המתכון, אם יש
+      placeholder: "https://"
+  - type: textarea
+    id: text
+    attributes:
+      label: טקסט המתכון
+      description: מדביקים את המתכון כמו שהוא, בכל שפה ובכל יחידות מידה
+  - type: textarea
+    id: files
+    attributes:
+      label: קבצים ותמונות
+      description: לוחצים על שורת הצירוף שמתחת לתיבה ובוחרים צילום של מתכון, קובץ PDF או תמונות של המנה
+  - type: textarea
+    id: requests
+    attributes:
+      label: בקשות
+      description: למשל כמות אחרת, פחות חריף, גרסה פרווה

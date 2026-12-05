@@ -12,7 +12,9 @@ The site is public and is rebuilt from this repository on every push. A local co
 
 ## Add or change recipes
 
-Ask Claude: add a recipe (paste text, a photo or a link), find one on the web, record comments from a cook, or adapt a recipe from feedback. The procedures are in `CLAUDE.md`.
+From the site: the "הוספת מתכון" button opens a GitHub form for a link, pasted text and files. Submissions wait as issues until Zeev asks Claude to process the inbox; only issues opened by the repository owner are read.
+
+In conversation, ask Claude: add a recipe (paste text, a photo or a link), find one on the web, record comments from a cook, or adapt a recipe from feedback. The procedures and the safety rules for submissions are in `CLAUDE.md`.
 
 After any manual change, rebuild:
 

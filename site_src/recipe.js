@@ -371,12 +371,12 @@
     }
     const meta = h('p', { class: 'foot-meta', text: 'גרסה ' + recipe.version });
     const source = recipe.source || {};
-    if (source.name || source.url) {
+    if (source.name || /^https?:\/\//.test(source.url || '')) {
       meta.appendChild(document.createTextNode(', מקור: '));
       meta.appendChild(
-        source.url
+        /^https?:\/\//.test(source.url || '')
           ? h('a', { href: source.url, target: '_blank', rel: 'noopener', text: source.name || source.url })
-          : document.createTextNode(source.name)
+          : document.createTextNode(source.name || '')
       );
     }
     foot.appendChild(meta);

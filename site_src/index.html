@@ -14,7 +14,10 @@
 <main class="page index-page">
   <header class="book-head">
     <h1>ספר הבישול של זאב</h1>
-    <input id="search" class="search" type="search" aria-label="חיפוש מתכון" placeholder="חיפוש לפי שם, מצרך או תגית" autocomplete="off">
+    <div class="search-row">
+      <input id="search" class="search" type="search" aria-label="חיפוש מתכון" placeholder="חיפוש לפי שם, מצרך או תגית" autocomplete="off">
+      <a class="add-recipe" href="https://github.com/cluadezeev-maker/zeevs-cooking-book/issues/new?template=add-recipe.yml">הוספת מתכון</a>
+    </div>
     <p id="count" class="count" role="status"></p>
     <nav class="chapters" aria-label="פרקים" hidden>
       <ul id="chapters"></ul>
@@ -22,7 +25,7 @@
   </header>
   <div id="list"></div>
   <footer class="book-foot">
-    <p>מתכונים מוסיפים ומעדכנים בשיחה עם Claude: "הוסף מתכון", "מצא מתכון ל...", או "יש לי הערות על...".</p>
+    <p>מתכון שנשלח ב"הוספת מתכון" נכנס לספר אחרי שמבקשים מ-Claude לעבד את המתכונים שממתינים. הערות ועדכונים למתכון קיים: בשיחה עם Claude.</p>
   </footer>
 </main>
 <script type="application/json" id="index-data">{{INDEX_JSON}}</script>

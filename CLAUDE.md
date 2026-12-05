@@ -15,6 +15,14 @@ inputs/                      raw material Zeev provides
 
 After any change to a recipe, a photo or `site_src/`, run `python3 tools/build.py` and fix every error it prints. System Python (3.9) is enough; there are no dependencies.
 
+## Publishing
+
+The book is a public website: https://cluadezeev-maker.github.io/zeevs-cooking-book/ (GitHub repository `cluadezeev-maker/zeevs-cooking-book`). Every push to `main` runs `.github/workflows/pages.yml`, which rebuilds the site from the recipe files and publishes it. `outputs/site/` is a local copy only and is not committed.
+
+- After a change is finished and builds cleanly, commit and push so the phone shows it, then check the run with `gh run watch`.
+- Everything pushed is public, photos included. Keep private files out of the repository (`.gitignore`), and say so before pushing photos that show people.
+- The git history is kept on local disk, outside Google Drive, because Drive sync damages git folders; the `.git` file in this folder points to it. Commits use the GitHub noreply address, never Zeev's real email.
+
 ## Rules for every recipe
 
 - Hebrew throughout. Instructions in the plural present form used in the mushroom soup (`מוסיפים`, `מערבבים`).

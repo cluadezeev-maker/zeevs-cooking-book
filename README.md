@@ -6,7 +6,9 @@
 
 ## Open the book
 
-Open `outputs/site/index.html` in a browser. Each recipe has its own page with a quantity control, step timers, a notes box and a print layout.
+On any phone or computer: https://cluadezeev-maker.github.io/zeevs-cooking-book/
+
+The site is public and is rebuilt from this repository on every push. A local copy is at `outputs/site/index.html`. Each recipe has its own page with a quantity control, step timers, a notes box and a print layout.
 
 ## Add or change recipes
 

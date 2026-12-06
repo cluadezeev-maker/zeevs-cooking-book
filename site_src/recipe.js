@@ -296,9 +296,15 @@
     }
 
     const key = 'cookbook:notes:' + recipe.slug;
+    const endpoint = recipe.notes_endpoint;
+    const help = h('p', {
+      class: 'notes-help',
+      text: 'כותבים כאן בזמן הבישול. ההערות נשמרות רק בדפדפן הזה. כדי לעדכן את המתכון לפיהן, מעתיקים אותן ושולחים ל-Claude.',
+    });
     const draft = h('textarea', {
       class: 'notes-draft',
       rows: '4',
+      maxlength: '1000',
       'aria-label': 'הערות חדשות',
       placeholder: 'למשל: יצא מלוח מדי. הפטריות היו צריכות עוד 5 דקות.',
     });
@@ -306,6 +312,62 @@
     const status = h('span', { class: 'notes-status', role: 'status' });
     draft.addEventListener('input', () => {
       status.textContent = writeStore(key, draft.value) ? '' : 'הדפדפן לא שומר את ההערות. מעתיקים אותן לפני שסוגרים את הדף.';
+    });
+    const name = h('input', {
+      class: 'notes-name',
+      type: 'text',
+      maxlength: '40',
+      'aria-label': 'שם (לא חובה)',
+      placeholder: 'שם (לא חובה)',
+      autocomplete: 'off',
+    });
+    name.hidden = true;
+    // Never shown to people. Automated form-fillers tend to fill it, and the notes service drops those.
+    const trap = h('input', { class: 'visually-hidden', type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
+
+    const problems = {
+      links: 'אי אפשר לשלוח קישורים בהערה.',
+      too_long: 'ההערה ארוכה מדי (עד 1000 תווים).',
+      empty: 'אין עדיין הערה לשליחה.',
+      rate: 'נשלחו הרבה הערות בזמן קצר. אפשר לנסות שוב בעוד שעה.',
+      full: 'תיבת ההערות מלאה כרגע. אפשר לנסות שוב מאוחר יותר.',
+      other: 'השליחה נכשלה. ההערה נשמרה במכשיר הזה, ואפשר לנסות שוב מאוחר יותר.',
+    };
+    const send = h('button', { type: 'button', class: 'btn', text: 'שליחת ההערה' });
+    send.hidden = true;
+    send.addEventListener('click', async () => {
+      const text = draft.value.trim();
+      if (!text) {
+        status.textContent = problems.empty;
+        return;
+      }
+      send.disabled = true;
+      status.textContent = 'ההערה נשלחת.';
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({
+            slug: recipe.slug,
+            version: recipe.version,
+            amount: chosen,
+            name: name.value.trim(),
+            text,
+            website: trap.value,
+          }),
+        });
+        const result = await response.json();
+        if (result.ok) {
+          draft.value = '';
+          writeStore(key, '');
+          status.textContent = 'ההערה נשלחה. היא תיבדק לפני שתשפיע על המתכון.';
+        } else {
+          status.textContent = problems[result.reason] || problems.other;
+        }
+      } catch (error) {
+        status.textContent = problems.other;
+      }
+      send.disabled = false;
     });
 
     const copy = h('button', { type: 'button', class: 'btn', text: 'העתקת ההערות' });
@@ -334,14 +396,27 @@
       status.textContent = 'ההערות נמחקו.';
     });
 
-    section.appendChild(
-      h('p', {
-        class: 'notes-help',
-        text: 'כותבים כאן בזמן הבישול. ההערות נשמרות רק בדפדפן הזה. כדי לעדכן את המתכון לפיהן, מעתיקים אותן ושולחים ל-Claude.',
-      })
-    );
+    // The notes service is not reachable from everywhere (and the home Mac can be off),
+    // so the send button appears only once the service answers; otherwise copying remains.
+    if (endpoint) {
+      const signal = AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined;
+      fetch(endpoint.replace(/\/note$/, '/ping'), { cache: 'no-store', signal })
+        .then((response) => {
+          if (!response.ok) return;
+          send.hidden = false;
+          name.hidden = false;
+          copy.hidden = true;
+          help.textContent =
+            'כותבים כאן בזמן הבישול או אחריו ושולחים. ההערה מגיעה לבעל הספר, ומשפיעה על המתכון רק אחרי שהוא עובר עליה. בלי קישורים.';
+        })
+        .catch(() => {});
+    }
+
+    section.appendChild(help);
     section.appendChild(draft);
-    section.appendChild(h('div', { class: 'notes-actions' }, [copy, clear, status]));
+    section.appendChild(name);
+    section.appendChild(trap);
+    section.appendChild(h('div', { class: 'notes-actions' }, [send, copy, clear, status]));
     return section;
   }
 

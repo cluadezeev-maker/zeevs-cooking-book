@@ -31,6 +31,7 @@ LOG_STATUSES = ("open", "applied", "dismissed")
 PLACEHOLDER = re.compile(r"\{([^{}\s]+)\}")
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LINK = re.compile(r"https?://|www\.", re.IGNORECASE)
+NOTES_ENDPOINT = re.compile(r"^https://[a-z0-9.-]+(:\d+)?/note$")
 SAFE_URL = re.compile(r"^https?://[^\s\"'<>]+$")
 
 
@@ -220,11 +221,15 @@ def load_recipes():
 
 
 def load_book():
-    """Book-level settings. `categories` is the chapter order of the contents page."""
+    """Book-level settings: `categories` is the chapter order of the contents page, and
+    `notes_endpoint` (optional) is where recipe pages send readers' notes."""
     book = json.loads(BOOK_FILE.read_text(encoding="utf-8"))
     categories = book.get("categories")
     if not isinstance(categories, list) or not all(is_text(name) for name in categories):
         raise SystemExit("ERROR book.json: categories must be a list of chapter names")
+    endpoint = book.get("notes_endpoint", "")
+    if endpoint and not (isinstance(endpoint, str) and NOTES_ENDPOINT.match(endpoint)):
+        raise SystemExit("ERROR book.json: notes_endpoint must be an https address ending in /note")
     return book
 
 
@@ -250,7 +255,8 @@ def embed_json(data):
 
 
 def build(recipes, photos):
-    categories = load_book()["categories"]
+    settings = load_book()
+    categories = settings["categories"]
     for name in ASSETS:
         write_if_changed(SITE_DIR / "assets" / name, (SRC_DIR / name).read_text(encoding="utf-8"))
 
@@ -268,7 +274,9 @@ def build(recipes, photos):
                     stale.unlink()
         photo_urls = ["photos/%s/%s" % (slug, quote(p.name)) for p in photos[slug]]
 
-        page_data = dict(recipe, photos=["../" + url for url in photo_urls])
+        page_data = dict(
+            recipe, photos=["../" + url for url in photo_urls], notes_endpoint=settings.get("notes_endpoint", "")
+        )
         page = (
             recipe_template.replace("{{TITLE}}", html.escape(recipe["title"]))
             .replace("{{DESCRIPTION}}", html.escape(recipe.get("description", "")))

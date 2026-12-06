@@ -14,6 +14,8 @@ The site is public and is rebuilt from this repository on every push. A local co
 
 From the phone: the "הוספת מתכון" button opens a form that takes a link, pasted text and files and saves them straight to the home Mac. The form is served by a small receiver service (`tools/receiver.py`) that is reachable only on Zeev's private Tailscale network. The public site itself stores and sends nothing. Submissions wait privately until Zeev asks Claude to process the inbox.
 
+Notes: the note box on each recipe page can send a short text note to a second small service on the home Mac (`tools/notes_receiver.py`, sandboxed, text only). Notes are never published or applied automatically; Claude lists them when the inbox is processed and Zeev decides what to do with each.
+
 In conversation, ask Claude: add a recipe (paste text, a photo or a link), find one on the web, record comments from a cook, or adapt a recipe from feedback. The procedures and the safety rules for submissions are in `CLAUDE.md`.
 
 After any manual change, rebuild:

@@ -8,8 +8,9 @@
 #   sh tools/install_receiver.sh             install or update
 #   sh tools/install_receiver.sh --remove    stop and remove
 #
-# Both are forwarded on the private Tailscale network only. Opening the notes port to the
-# internet is a separate, deliberate step that Zeev takes himself (see CLAUDE.md).
+# This script only ever sets up private forwarding (Tailscale Serve). Whether the notes
+# port is also open to the internet (Tailscale Funnel) is a separate, deliberate step that
+# Zeev takes himself (see CLAUDE.md); the script leaves that setting alone.
 #
 # The services run from copies outside Google Drive: macOS does not let background
 # services read the Drive folder. Submissions land in spool folders next to those copies;
@@ -129,6 +130,13 @@ launchctl bootstrap "gui/$(id -u)" "$AGENTS/$NOTES_LABEL.plist"
 # Needs HTTPS certificates switched on for the Tailscale account (a one-time approval
 # by the account owner; the command prints the link if it is still missing).
 "$TAILSCALE" serve --bg --https=443 "127.0.0.1:$PORT"
-"$TAILSCALE" serve --bg --https=8443 "127.0.0.1:$NOTES_PORT"
-echo "Receivers installed for $DNS_NAME (private network only)."
+# The notes port is left exactly as it is when already forwarded, so an update never
+# changes whether it is private or public. That choice is Zeev's.
+if "$TAILSCALE" serve status 2>/dev/null | grep -q ":8443"; then
+  echo "Notes port 8443 is already forwarded; its private or public setting was not touched."
+else
+  "$TAILSCALE" serve --bg --https=8443 "127.0.0.1:$NOTES_PORT"
+  echo "Notes port 8443 forwarded on the private network only."
+fi
+echo "Receivers installed for $DNS_NAME."
 echo "Logs: $LOG and $NOTES_LOG"

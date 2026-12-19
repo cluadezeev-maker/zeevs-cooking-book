@@ -16,8 +16,8 @@ Every recipe is one file: `recipes/<slug>/recipe.json`. It is the recipe-card fo
 | `schema_version` | integer | yes | Always `1` for now |
 | `slug` | string | yes | Same as the folder name: lowercase latin letters, digits, hyphens |
 | `title` | string | yes | Recipe name (Hebrew) |
-| `description` | string | no | One or two lines under the title |
-| `category` | string | no | Groups recipes on the contents page, e.g. `מרקים` |
+| `description` | string | no | One or two lines under the title. Always write one: it is the only text the contents page shows besides the title |
+| `category` | string | no | Groups recipes on the contents page, e.g. `מרקים`. Use an existing chapter (listed in CLAUDE.md) |
 | `tags` | array of strings | no | e.g. `["חלבי", "צמחוני"]`; searchable |
 | `yield` | object | yes | See below |
 | `version` | integer | yes | Starts at 1; goes up by 1 each time feedback changes the recipe |

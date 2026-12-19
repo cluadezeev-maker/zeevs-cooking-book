@@ -41,3 +41,6 @@ python3 tools/build.py
 - Grams and kilos only. Countable ingredients (eggs, garlic cloves, bay leaves) are shown as a count only.
 - When scaled, a countable is rounded to the nearest whole item and the exact number shows as a hover note.
 - The recipe format is the Claude chat recipe card (`inputs/format_reference/`) extended with parts, yield, photos, cooking notes and versions.
+- Ingredients for every part come first, then the steps. Up to 4 photos per recipe.
+- The contents page shows only each recipe's title and short description, grouped by chapter, as one link per recipe.
+- Recipes are added from the site's form through the home receiver only; reader notes are open to everyone and are acted on only after Zeev decides.

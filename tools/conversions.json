@@ -21,6 +21,7 @@
     { "name": "מלח דק", "en": "fine salt", "tbsp": 18, "tsp": 6, "pinch": 0.5 },
     { "name": "מלח גס", "en": "coarse salt", "tbsp": 15, "tsp": 5, "pinch": 0.5 },
     { "name": "שמרים יבשים", "en": "instant dry yeast", "tbsp": 9, "tsp": 3 },
+    { "name": "שומשום", "en": "sesame seeds", "cup": 144, "tbsp": 9, "tsp": 3 },
     { "name": "אבקת אפייה", "en": "baking powder", "tbsp": 12, "tsp": 4, "note": "An Israeli sachet is 10 g." },
     { "name": "סודה לשתייה", "en": "baking soda", "tbsp": 15, "tsp": 5 },
     { "name": "תבלינים טחונים (פפריקה, כמון, כורכום, פלפל שחור)", "en": "ground spices", "tbsp": 7, "tsp": 2.5, "pinch": 0.3 },
